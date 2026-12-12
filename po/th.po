@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SuperStrike Studio\n"
 "Report-Msgid-Bugs-To: none\n"
-"POT-Creation-Date: 2026-10-14 18:36+0000\n"
+"POT-Creation-Date: 2026-12-12 17:33+0100\n"
 "PO-Revision-Date: 2026-10-14 19:56+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Thai\n"
@@ -23,120 +23,127 @@ msgstr ""
 msgid "Mouse: %s"
 msgstr "เมาส์: %s"
 
-#: src/app.cpp:156
+#: src/app.cpp:159
+msgid ""
+"This mouse has no saved profiles yet. They were made from the factory "
+"profile: Save to write them"
+msgstr ""
+"เมาส์นี้ยังไม่มีโปรไฟล์ที่บันทึกไว้ โปรไฟล์ถูกสร้างจากโปรไฟล์จากโรงงาน บันทึกเพื่อเขียนลงเมาส์"
+
+#: src/app.cpp:183
 msgid "Loaded from the mouse"
 msgstr "โหลดจากเมาส์แล้ว"
 
-#: src/app.cpp:168
+#: src/app.cpp:195
 msgid "Save this profile first"
 msgstr "บันทึกโปรไฟล์นี้ก่อน"
 
 #. TRANSLATORS: %d is the profile number (1 to 5)
-#: src/app.cpp:177
+#: src/app.cpp:204
 #, c-format
 msgid "Profile %d is now active"
 msgstr "เปิดใช้โปรไฟล์ %d แล้ว"
 
-#: src/app.cpp:198
+#: src/app.cpp:228
 msgid "Writing to the mouse memory…"
 msgstr "กำลังเขียนลงหน่วยความจำของเมาส์…"
 
-#: src/app.cpp:224
+#: src/app.cpp:257
 msgid "Saved in the mouse — it now works without this app"
 msgstr "บันทึกลงเมาส์แล้ว — ใช้งานได้โดยไม่ต้องมีแอปนี้"
 
 #. TRANSLATORS: first %s is the error message, second %s is a folder path
-#: src/app.cpp:230
+#: src/app.cpp:263
 #, c-format
 msgid "Save failed: %s. Backups: %s"
 msgstr "บันทึกไม่สำเร็จ: %s ข้อมูลสำรอง: %s"
 
-#: src/app.cpp:238
+#: src/app.cpp:271
 msgid "No button does Left click"
 msgstr "ไม่มีปุ่มใดคลิกซ้าย"
 
-#: src/app.cpp:239
+#: src/app.cpp:272
 msgid ""
 "After saving, no button on this profile sends a left click. Save anyway?"
 msgstr "หลังบันทึก จะไม่มีปุ่มใดในโปรไฟล์นี้ส่งการคลิกซ้าย บันทึกต่อหรือไม่"
 
-#: src/app.cpp:240 src/page_buttons.cpp:215 src/page_hits.cpp:159
-#: src/page_profiles.cpp:375 src/window.cpp:169
+#: src/app.cpp:273 src/page_buttons.cpp:215 src/page_hits.cpp:159
+#: src/page_profiles.cpp:375 src/window.cpp:182
 msgid "Cancel"
 msgstr "ยกเลิก"
 
-#: src/app.cpp:240
+#: src/app.cpp:273
 msgid "Save anyway"
 msgstr "บันทึกต่อ"
 
-#: src/device.cpp:145
+#: src/device.cpp:149
 msgctxt "firmware part"
 msgid "Main"
 msgstr "หลัก"
 
-#: src/device.cpp:145
+#: src/device.cpp:149
 msgctxt "firmware part"
 msgid "Bootloader"
 msgstr "บูตโหลดเดอร์"
 
-#: src/device.cpp:145
+#: src/device.cpp:149
 msgctxt "firmware part"
 msgid "Hardware"
 msgstr "ฮาร์ดแวร์"
 
-#: src/device.cpp:146
+#: src/device.cpp:150
 msgctxt "firmware part"
 msgid "Touchpad"
 msgstr "ทัชแพด"
 
-#: src/device.cpp:146
+#: src/device.cpp:150
 msgctxt "firmware part"
 msgid "Optical sensor"
 msgstr "เซนเซอร์ออปติคอล"
 
-#: src/device.cpp:147
+#: src/device.cpp:151
 msgctxt "firmware part"
 msgid "Softdevice"
 msgstr "Softdevice"
 
-#: src/device.cpp:147
+#: src/device.cpp:151
 msgctxt "firmware part"
 msgid "Sub-module"
 msgstr "โมดูลย่อย"
 
-#: src/device.cpp:148
+#: src/device.cpp:152
 msgctxt "firmware part"
 msgid "Module"
 msgstr "โมดูล"
 
 #. TRANSLATORS: unknown firmware part, %d is its numeric type
-#: src/device.cpp:155
+#: src/device.cpp:159
 #, c-format
 msgid "Type %d"
 msgstr "ประเภท %d"
 
-#: src/device.cpp:171
+#: src/device.cpp:175
 msgid "discharging"
 msgstr "กำลังคายประจุ"
 
-#: src/device.cpp:172
+#: src/device.cpp:176
 msgid "charging"
 msgstr "กำลังชาร์จ"
 
-#: src/device.cpp:173
+#: src/device.cpp:177
 msgid "charging (slow)"
 msgstr "กำลังชาร์จ (ช้า)"
 
-#: src/device.cpp:174
+#: src/device.cpp:178
 msgid "full"
 msgstr "เต็ม"
 
-#: src/device.cpp:175
+#: src/device.cpp:179
 msgid "charge error"
 msgstr "ชาร์จผิดพลาด"
 
 #. TRANSLATORS: unknown battery state, %s is its numeric code
-#: src/device.cpp:177
+#: src/device.cpp:181
 #, c-format
 msgid "state %s"
 msgstr "สถานะ %s"
@@ -560,31 +567,31 @@ msgctxt "keyboard key"
 msgid "Alt (alone)"
 msgstr "Alt อย่างเดียว"
 
-#: src/levelbars.cpp:86
+#: src/levelbars.cpp:90
 msgctxt "travel bar"
 msgid "Short click"
 msgstr "คลิกสั้น"
 
-#: src/levelbars.cpp:87
+#: src/levelbars.cpp:91
 msgctxt "travel bar"
 msgid "Long click"
 msgstr "คลิกยาว"
 
 #. TRANSLATORS: label above the handle of the press-travel bar. %d is the click point (1 to 10),
 #. %.1f is the travel in millimetres. Keep it short, it must fit above the bar.
-#: src/levelbars.cpp:112
+#: src/levelbars.cpp:116
 #, c-format
 msgid "clicks at %d (≈%.1f mm)"
 msgstr "คลิกที่ %d (≈%.1f mm)"
 
 #. TRANSLATORS: caption under the orange reset band. %d is the rapid trigger level (1 to 5). Keep it short.
-#: src/levelbars.cpp:128
+#: src/levelbars.cpp:132
 #, c-format
 msgid "rapid trigger: re-clicks after lifting %d/5 — drag ◀▶"
 msgstr "แรพิดทริกเกอร์: คลิกซ้ำเมื่อยกขึ้น %d/5 — ลาก ◀▶"
 
 #. TRANSLATORS: caption under the travel bar when rapid trigger is off. Keep it short.
-#: src/levelbars.cpp:134
+#: src/levelbars.cpp:138
 msgid "rapid trigger off: re-clicks only after release past the click point"
 msgstr "แรพิดทริกเกอร์ปิด: คลิกซ้ำได้เมื่อปล่อยผ่านจุดคลิกเท่านั้น"
 
@@ -926,7 +933,7 @@ msgstr "ชื่อสำหรับการตั้งค่าปุ่ม
 msgid "My preset"
 msgstr "พรีเซ็ตของฉัน"
 
-#: src/page_hits.cpp:199 src/window.cpp:169
+#: src/page_hits.cpp:199 src/window.cpp:182
 msgid "Save"
 msgstr "บันทึก"
 
@@ -1076,7 +1083,7 @@ msgid "Could not read file: %s"
 msgstr "อ่านไฟล์ไม่ได้: %s"
 
 #. TRANSLATORS: %d is the profile number (1 to 5)
-#: src/page_profiles.cpp:91 src/window.cpp:25
+#: src/page_profiles.cpp:91 src/window.cpp:26
 #, c-format
 msgid "Profile %d"
 msgstr "โปรไฟล์ %d"
@@ -1582,128 +1589,123 @@ msgstr "ตรวจหาอัปเดตไม่สำเร็จ: %s"
 msgid "You have the latest version (%s)"
 msgstr "คุณใช้เวอร์ชันล่าสุดแล้ว (%s)"
 
-#: src/window.cpp:8
+#: src/window.cpp:9
 msgctxt "page"
 msgid "HITS tuning"
 msgstr "ปรับแต่ง HITS"
 
-#: src/window.cpp:9
+#: src/window.cpp:10
 msgctxt "page"
 msgid "Buttons"
 msgstr "ปุ่ม"
 
-#: src/window.cpp:10
+#: src/window.cpp:11
 msgctxt "page"
 msgid "Sensor"
 msgstr "เซนเซอร์"
 
-#: src/window.cpp:11
+#: src/window.cpp:12
 msgctxt "page"
 msgid "Profiles"
 msgstr "โปรไฟล์"
 
-#: src/window.cpp:12
+#: src/window.cpp:13
 msgctxt "page"
 msgid "Device"
 msgstr "อุปกรณ์"
 
 #. TRANSLATORS: %d is the profile number (1 to 5), %s is the name the user gave the profile
-#: src/window.cpp:27
+#: src/window.cpp:28
 #, c-format
 msgid "Profile %d · %s"
 msgstr "โปรไฟล์ %d · %s"
 
-#: src/window.cpp:35
+#: src/window.cpp:36
 msgid "Not connected"
 msgstr "ไม่ได้เชื่อมต่อ"
 
 #. TRANSLATORS: window subtitle. %s is the profile, for example "Profile 2" or "Profile 2 · Fast"
-#: src/window.cpp:38
+#: src/window.cpp:39
 #, c-format
 msgid "%s · Active"
 msgstr "%s · ใช้งานอยู่"
 
 #. TRANSLATORS: window subtitle. %s is the profile, for example "Profile 2"
-#: src/window.cpp:40
+#: src/window.cpp:41
 #, c-format
 msgid "%s · not active"
 msgstr "%s · ไม่ได้ใช้งาน"
 
-#: src/window.cpp:50 src/window.cpp:130
-msgid "Searching for the mouse…"
-msgstr "กำลังค้นหาเมาส์…"
-
-#. TRANSLATORS: status line, %d is the battery level in percent
-#: src/window.cpp:53
-#, c-format
-msgid "Connected · %d %% · charging"
-msgstr "เชื่อมต่อแล้ว · %d %% · กำลังชาร์จ"
-
-#. TRANSLATORS: status line, %d is the battery level in percent
-#: src/window.cpp:55
-#, c-format
-msgid "Connected · %d %%"
-msgstr "เชื่อมต่อแล้ว · %d %%"
-
-#: src/window.cpp:56
-msgid "Connected · charging"
-msgstr "เชื่อมต่อแล้ว · กำลังชาร์จ"
-
-#: src/window.cpp:56
+#: src/window.cpp:51
 msgid "Connected"
 msgstr "เชื่อมต่อแล้ว"
 
-#. TRANSLATORS: %d is the number of edits that are not yet written to the mouse
-#: src/window.cpp:72
-#, c-format
-msgid "%d unsaved change"
-msgid_plural "%d unsaved changes"
-msgstr[0] "%d การเปลี่ยนแปลงที่ยังไม่บันทึก"
+#: src/window.cpp:52 src/window.cpp:136
+msgid "Searching for the mouse…"
+msgstr "กำลังค้นหาเมาส์…"
 
-#: src/window.cpp:81
-msgid "Only a preview until you save it into the mouse (Ctrl+S)."
-msgstr "เป็นเพียงตัวอย่างจนกว่าจะบันทึกลงเมาส์ (Ctrl+S)"
+#
+#: src/window.cpp:52
+msgid "Read error"
+msgstr "อ่านผิดพลาด"
 
-#: src/window.cpp:83 src/window.cpp:169
-msgid "Discard"
-msgstr "ละทิ้ง"
-
-#: src/window.cpp:84
-msgid "Save to mouse"
-msgstr "บันทึกลงเมาส์"
-
-#: src/window.cpp:85
-msgid "Write the changes into the mouse memory (Ctrl+S)"
-msgstr "เขียนการเปลี่ยนแปลงลงหน่วยความจำของเมาส์ (Ctrl+S)"
-
-#. TRANSLATORS: entry in the profile list, %s is the profile, for example "Profile 2"
-#: src/window.cpp:105
-#, c-format
-msgid "%s  (active)"
-msgstr "%s  (ใช้งานอยู่)"
-
-#: src/window.cpp:155
-msgid "The profile you are editing"
-msgstr "โปรไฟล์ที่คุณกำลังแก้ไข"
-
-#: src/window.cpp:156
-msgid "EDITING"
-msgstr "กำลังแก้ไข"
-
-#: src/window.cpp:168
-msgid "Unsaved changes"
-msgstr "การเปลี่ยนแปลงที่ยังไม่บันทึก"
-
-#: src/window.cpp:168
-msgid "Write them into the mouse before closing?"
-msgstr "เขียนลงเมาส์ก่อนปิดหรือไม่"
-
-#: src/window.cpp:203
+#: src/window.cpp:62 src/window.cpp:216
 msgid ""
 "Searching for the PRO X3 SUPERSTRIKE — switch the mouse on or plug in the "
 "receiver"
 msgstr "กำลังค้นหา PRO X3 SUPERSTRIKE — เปิดเมาส์หรือเสียบตัวรับสัญญาณ"
 
-#: src/window.cpp:204
+#. TRANSLATORS: %s is a technical error message from the mouse
+#: src/window.cpp:64
+#, c-format
+msgid "Mouse found, but reading its memory failed: %s"
+msgstr "พบเมาส์แล้ว แต่อ่านหน่วยความจำไม่สำเร็จ: %s"
+
+#. TRANSLATORS: %d is the number of edits that are not yet written to the mouse
+#: src/window.cpp:78
+#, c-format
+msgid "%d unsaved change"
+msgid_plural "%d unsaved changes"
+msgstr[0] "%d การเปลี่ยนแปลงที่ยังไม่บันทึก"
+
+#: src/window.cpp:87
+msgid "Only a preview until you save it into the mouse (Ctrl+S)."
+msgstr "เป็นเพียงตัวอย่างจนกว่าจะบันทึกลงเมาส์ (Ctrl+S)"
+
+#: src/window.cpp:89 src/window.cpp:182
+msgid "Discard"
+msgstr "ละทิ้ง"
+
+#: src/window.cpp:90
+msgid "Save to mouse"
+msgstr "บันทึกลงเมาส์"
+
+#: src/window.cpp:91
+msgid "Write the changes into the mouse memory (Ctrl+S)"
+msgstr "เขียนการเปลี่ยนแปลงลงหน่วยความจำของเมาส์ (Ctrl+S)"
+
+#. TRANSLATORS: entry in the profile list, %s is the profile, for example "Profile 2"
+#: src/window.cpp:111
+#, c-format
+msgid "%s  (active)"
+msgstr "%s  (ใช้งานอยู่)"
+
+#: src/window.cpp:168
+msgid "The profile you are editing"
+msgstr "โปรไฟล์ที่คุณกำลังแก้ไข"
+
+#: src/window.cpp:169
+msgid "EDITING"
+msgstr "กำลังแก้ไข"
+
+#: src/window.cpp:181
+msgid "Unsaved changes"
+msgstr "การเปลี่ยนแปลงที่ยังไม่บันทึก"
+
+#: src/window.cpp:181
+msgid "Write them into the mouse before closing?"
+msgstr "เขียนลงเมาส์ก่อนปิดหรือไม่"
+
+#: src/window.cpp:217
 msgid "Retry"
 msgstr "ลองอีกครั้ง"

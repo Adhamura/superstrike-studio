@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Mice straight out of the box connect** (#6). A PRO X3 SUPERSTRIKE that was never saved to
+  runs its ROM profile and its profile directory is erased flash, which the app took for a CRC
+  error: it stayed on "Searching for the PRO X3 SUPERSTRIKE" forever. Now it connects, makes the
+  mouse's profiles from the factory profile (only Profile 1 in the cycle) and marks them unsaved.
+  Save writes them and switches the mouse from the ROM profile to Profile 1.
+- When the mouse answers but its memory can't be read, the banner shows the real error instead of
+  "switch the mouse on or plug in the receiver".
+- The demo mouse can be a factory-fresh one: `SUPERSTRIKE_DEMO=blank`.
+
 ## 1.2.1
 
 - **Battery level always visible.** The sidebar card shows the battery on its own line (`82 %`,

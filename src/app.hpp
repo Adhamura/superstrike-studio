@@ -42,6 +42,7 @@ struct App {
     Config cfg;
 
     bool connected = false;
+    std::string load_error;           // the mouse answered but loading failed (empty: not found)
     DeviceInfo info;
     Bytes dir_raw;
     std::vector<DirEntry> dir;

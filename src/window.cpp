@@ -48,7 +48,8 @@ static void update_status(App& app) {
     if (app.connected) gtk_widget_add_css_class(p.status_dot, "ok");
     bool charging = app.connected && app.info.battery_state.find("charg") == 0;
     bool level = app.connected && app.info.battery >= 0;
-    gtk_label_set_text(GTK_LABEL(p.status_text), app.connected ? _("Connected") : _("Searching for the mouse…"));
+    gtk_label_set_text(GTK_LABEL(p.status_text), app.connected ? _("Connected")
+                                                  : app.load_error.empty() ? _("Searching for the mouse…") : _("Read error"));
     // battery on its own line: "82 %", "82 % ⚡" while charging, "⚡" when the level is unknown
     std::string bat = level ? fmt("%d %%", app.info.battery) : "";
     if (charging) bat += bat.empty() ? "⚡" : " ⚡";
@@ -57,6 +58,10 @@ static void update_status(App& app) {
     gtk_widget_remove_css_class(p.battery, "low");
     if (level && !charging && app.info.battery <= 15) gtk_widget_add_css_class(p.battery, "low");
     gtk_label_set_text(GTK_LABEL(p.device_name), app.info.name.c_str());
+    adw_banner_set_title(p.banner, app.load_error.empty()
+        ? _("Searching for the PRO X3 SUPERSTRIKE — switch the mouse on or plug in the receiver")
+        // TRANSLATORS: %s is a technical error message from the mouse
+        : fmt(_("Mouse found, but reading its memory failed: %s"), app.load_error.c_str()).c_str());
     adw_banner_set_revealed(p.banner, !app.connected);
     gtk_widget_set_sensitive(p.content, app.connected);
     gtk_widget_set_sensitive(p.profile_dd, app.connected);
