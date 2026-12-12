@@ -13,7 +13,7 @@ void sleep_ms(int ms) { std::this_thread::sleep_for(std::chrono::milliseconds(ms
 
 std::string hex_id(uint16_t fid) {
     char b[8];
-    std::snprintf(b, sizeof b, "%#06x", fid);
+    std::snprintf(b, sizeof b, "0x%04x", fid);
     return b;
 }
 
@@ -65,6 +65,10 @@ uint16_t crc16(const uint8_t* data, size_t n) {
 
 bool sector_crc_ok(const Bytes& s) {
     return s.size() > 2 && crc16(s.data(), s.size() - 2) == (uint16_t)(s[s.size() - 2] << 8 | s.back());
+}
+
+bool sector_blank(const Bytes& s) {
+    return !s.empty() && std::all_of(s.begin(), s.end(), [](uint8_t b) { return b == 0xFF; });
 }
 
 Device::Device(std::unique_ptr<Transport> t, int dev) : t_(std::move(t)), dev_(dev) {}
@@ -270,7 +274,8 @@ Bytes Device::read_sector(int sector, int size) {
             Bytes c = call(F_ONBOARD, 5, sec_params(sector, size - 16));
             out.insert(out.end(), c.begin() + 16 - (size - off), c.begin() + 16);
         }
-        if (sector >= 0x100 || sector_crc_ok(out)) return out;
+        // erased flash (a sector never written, like the directory of a new mouse) has no CRC
+        if (sector >= 0x100 || sector_crc_ok(out) || sector_blank(out)) return out;
     }
     throw HidppError("sector " + hex_id((uint16_t)sector) + ": CRC mismatch after 3 reads");
 }

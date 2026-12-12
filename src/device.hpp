@@ -18,6 +18,7 @@ constexpr int RATES_HZ[7] = {125, 250, 500, 1000, 2000, 4000, 8000};
 
 uint16_t crc16(const uint8_t* data, size_t n);  // CRC-16/CCITT-FALSE
 bool sector_crc_ok(const Bytes& s);
+bool sector_blank(const Bytes& s);  // all 0xFF: erased flash, never written
 std::string battery_state_text(const std::string& state);  // Device::battery() state, translated for display
 
 struct Hits {
@@ -64,7 +65,7 @@ public:
     void set_current_profile(int sector);  // retried; reloads the profile
     int current_stage();
     void set_current_stage(int stage);
-    Bytes read_sector(int sector, int size = 255);   // CRC-checked (3 tries) below 0x100
+    Bytes read_sector(int sector, int size = 255);   // CRC-checked (3 tries) below 0x100; erased (all 0xFF) passes
     Bytes write_sector(int sector, Bytes data);      // sets CRC, writes, verifies read-back
 
 private:

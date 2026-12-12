@@ -78,6 +78,11 @@ struct Sim {
         rom[0] = 0x01, rom[1] = 0x01, rom[2] = 1;
         sectors[0x100] = with_crc(rom);
         sectors[0x101] = sector_bytes(make("", {400, 800, 1600, 3200, 6400}, 1, 3, {5, 2, false, 3}, {5, 2, false, 3}));
+        const char* e = std::getenv("SUPERSTRIKE_DEMO");
+        if (e && !std::strcmp(e, "blank")) {  // straight out of the box: erased flash, ROM profile
+            for (int s = 0; s <= 5; s++) sectors[s] = Bytes(255, 0xFF);
+            profile = 0x101;
+        }
         load_hits();
     }
 

@@ -97,7 +97,25 @@ struct Loaded {
     std::map<int, Profile> profiles;
     Profile factory;
     int active = -1;
+    bool found = false;   // the mouse answered: a failure is not "mouse not found"
+    bool seeded = false;  // the directory was blank: profiles made from the factory profile
 };
+
+// A mouse that was never saved to (straight out of the box) runs the ROM profile and its
+// directory sector is erased flash. Give it profiles made from the factory profile, as many
+// as the mouse holds, with only the first in the cycle; nothing is written until Save.
+static void seed_blank(Loaded& L) {
+    if (L.factory.raw.empty() || sector_blank(L.factory.raw)) return;
+    int n = std::clamp(L.info.onboard.profiles, 1, 5);
+    for (int i = 0; i < n; i++) {
+        int sec = i + 1;
+        L.dir.push_back({sec, i == 0});
+        Profile pr = L.factory;
+        pr.sector = sec;
+        L.profiles[sec] = std::move(pr);
+    }
+    L.seeded = true;
+}
 
 static void load_all(Device& d, Loaded& L) {
     L.info.name = d.name();
@@ -114,6 +132,7 @@ static void load_all(Device& d, Loaded& L) {
     L.dir = parse_directory(L.dir_raw);
     for (auto& e : L.dir) L.profiles[e.sector] = Profile::parse(e.sector, d.read_sector(e.sector));
     L.factory = Profile::parse(0x101, d.read_sector(0x101));
+    if (sector_blank(L.dir_raw)) seed_blank(L);
     L.active = d.current_profile();
     try { L.info.stage = d.current_stage(); } catch (const HidppError&) { L.info.stage = 0; }
 }
@@ -126,22 +145,30 @@ static void apply_loaded(App& app, Loaded& L) {
     app.factory = std::move(L.factory);
     app.active = L.active;
     app.dirty.clear();
+    if (L.seeded) {
+        app.dirty.insert(DIR_SECTOR);
+        for (auto& e : app.dir) app.dirty.insert(e.sector);
+    }
     app.connected = true;
+    app.load_error.clear();
     if (!app.profiles.count(app.edit)) app.edit = app.profiles.count(app.active) ? app.active : app.dir.empty() ? -1 : app.dir[0].sector;
     fire(app.on_status);
     fire(app.on_dirty);
     app.reload_ui();
+    if (L.seeded)
+        app.toast(_("This mouse has no saved profiles yet. They were made from the factory profile: Save to write them"));
 }
 
 void App::connect() {
     if (p->connecting.exchange(true)) return;
     auto L = std::make_shared<Loaded>();
     std::lock_guard lk(p->mu);
-    p->jobs.push_back({[L](Device& d) { load_all(d, *L); },
+    p->jobs.push_back({[L](Device& d) { L->found = true; load_all(d, *L); },
                        [this, L] { p->connecting = false; apply_loaded(*this, *L); },
-                       [this](const std::string& e) {
+                       [this, L](const std::string& e) {
                            p->connecting = false;
                            connected = false;
+                           load_error = L->found ? e : "";
                            info.battery = -1;
                            info.battery_state = e;
                            fire(on_status);
@@ -193,11 +220,14 @@ static void do_save(App& app) {
         if (s != DIR_SECTOR) writes->push_back({s, app.profiles[s].encode()});
     auto dir_new = std::make_shared<Bytes>(app.dirty.count(DIR_SECTOR) ? encode_directory(app.dir_raw, app.dir) : Bytes{});
     bool backup = !app.p->backed_up;
-    int active = app.active, stage = app.info.stage;
+    int stage = app.info.stage;
+    // A mouse still on its ROM profile (never saved to before) moves to the first saved profile.
+    bool rom = app.active >= 0x100 && !dir_new->empty() && !app.dir.empty();
+    auto active = std::make_shared<int>(rom ? app.dir[0].sector : app.active);
     gtk_widget_set_sensitive(app.p->save_btn, FALSE);
     adw_window_title_set_subtitle(app.p->title, _("Writing to the mouse memory…"));
     app.run(
-        [writes, dir_new, backup, active, stage](Device& d) {
+        [writes, dir_new, backup, active, stage, rom](Device& d) {
             if (backup) {
                 std::string path = backup_dir() + "/auto-" + std::to_string(time(nullptr)) + ".json";
                 std::ofstream(path) << backup_json(d);
@@ -205,16 +235,19 @@ static void do_save(App& app) {
             for (auto& w : *writes) w.raw = d.write_sector(w.sector, w.raw);
             if (!dir_new->empty()) *dir_new = d.write_sector(0, *dir_new);
             for (auto& w : *writes)
-                if (w.sector == active) {
-                    d.set_current_profile(active);  // reload so DPI, rate and buttons apply now
+                if (w.sector == *active) {
+                    d.set_current_profile(*active);  // reload so DPI, rate and buttons apply now
                     g_usleep(100000);
-                    Profile pr = Profile::parse(active, w.raw);
+                    Profile pr = Profile::parse(*active, w.raw);
                     for (int b = 0; b < 2; b++) d.hits_set(b, pr.hits[b]);
                     if (pr.stages[stage].x) d.set_current_stage(stage);  // keep the stage in use (reload resets it)
+                    return;
                 }
+            if (rom) d.set_current_profile(*active);
         },
-        [&app, writes, dir_new] {
+        [&app, writes, dir_new, active] {
             app.p->backed_up = true;
+            app.active = *active;
             for (auto& w : *writes) app.profiles[w.sector] = Profile::parse(w.sector, w.raw);
             if (!dir_new->empty()) app.dir_raw = *dir_new;
             app.dirty.clear();
